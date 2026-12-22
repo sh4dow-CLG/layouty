@@ -1,0 +1,41 @@
+<a href="/">Powrót</a>
+<h2><%= hamster.name %></h2>
+<p><%= hamster.breed %>, <%= hamster.powerW %> W. <%= hamster.description %></p>
+
+<h3>Zajęte terminy</h3>
+<%- include('partials/reservationList') %>
+
+<h3>Zarezerwuj</h3>
+
+<% if(!user) { %>
+  <p>Nie jesteś zalogowany. Dane formularza zapiszemy w ciasteczku, a po zalogowaniu dokończysz rezerwację.</p>
+<% } %>
+
+<% if(typeof error !== 'undefined' && error) { %>
+  <p class="error"><%= error %></p>
+<% } %>
+
+<form method="POST" action="/reservations">
+  <input type="hidden" name="hamsterId" value="<%= hamster._id %>">
+  <label>
+    Dzień startu:
+    <input type="date" name="startDate" value="<%= form.startDate %>" required>
+  </label>
+  <label>
+    Godzina startu:
+    <input type="time" name="startTime" value="<%= form.startTime %>" required>
+  </label>
+  <label>
+    Dzień końca:
+    <input type="date" name="endDate" value="<%= form.endDate %>" required>
+  </label>
+  <label>
+    Godzina końca:
+    <input type="time" name="endTime" value="<%= form.endTime %>" required>
+  </label>
+  <label>
+    Notatka:
+    <input type="text" name="note" value="<%= form.note %>">
+  </label>
+  <button type="submit">Rezerwuj</button>
+</form>

@@ -1,0 +1,70 @@
+<h2>Panel admina</h2>
+
+<h3>Wszystkie rezerwacje</h3>
+<table>
+  <tr>
+    <th>Chomik</th>
+    <th>Użytkownik</th>
+    <th>Od</th>
+    <th>Do</th>
+    <th></th>
+  </tr>
+  <% reservations.forEach(reservation => {
+    const hamster = hamsters.find(h => h._id.equals(reservation.hamsterId));
+  %>
+    <tr>
+      <td><%= hamster ? hamster.name : '-' %></td>
+      <td><%= reservation.username %></td>
+      <td><%= formatDate(reservation.start) %></td>
+      <td><%= formatDate(reservation.end) %></td>
+      <td>
+        <form action="/admin/reservations/<%= reservation._id %>/delete" method="post" style="display: inline;">
+          <button type="submit">Usuń</button>
+        </form>
+      </td>
+    </tr>
+  <% }); %>
+</table>
+
+<h3>Chomiki</h3>
+<table>
+  <tr>
+    <th>Imię</th>
+    <th>Rasa</th>
+    <th>Moc</th>
+    <th></th>
+  </tr>
+  <% hamsters.forEach(hamster => { %>
+    <tr>
+      <td><%= hamster.name %></td>
+      <td><%= hamster.breed %></td>
+      <td><%= hamster.powerW %> W</td>
+      <td>
+        <form action="/admin/hamsters/<%= hamster._id %>/delete" method="post" style="display: inline;">
+          <button type="submit">Usuń</button>
+        </form>
+      </td>
+    </tr>
+  <% }); %>
+</table>
+
+<h3>Dodaj chomika</h3>
+<form method="POST" action="/admin/hamsters">
+  <label>
+    Imię:
+    <input type="text" name="name" required>
+  </label>
+  <label>
+    Rasa:
+    <input type="text" name="breed" required>
+  </label>
+  <label>
+    Moc (W):
+    <input type="number" name="powerW" min="1" required>
+  </label>
+  <label>
+    Opis:
+    <input type="text" name="description">
+  </label>
+  <button type="submit">Dodaj</button>
+</form>

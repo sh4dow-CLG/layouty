@@ -1,0 +1,19 @@
+<h2>Rejestracja</h2>
+
+<% if(typeof error !== 'undefined') { %>
+  <p class="error"><%= error %></p>
+<% } %>
+
+<form method="POST" action="/register">
+  <label>
+    Login:
+    <input type="text" name="username" required>
+  </label>
+  <label>
+    Hasło:
+    <input type="password" name="password" required>
+  </label>
+  <button type="submit">Załóż konto</button>
+</form>
+
+<p><a href="/login">Logowanie</a> | <a href="/">Powrót</a></p>

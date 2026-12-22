@@ -1,0 +1,22 @@
+<header>
+  <h1>ChomikoWatt</h1>
+  <nav>
+    <a href="/">Chomiki</a> |
+    <% if(user) { %>
+      <a href="/reservations">Moje rezerwacje</a> |
+      <% if(user.role === 'admin') { %>
+        <a href="/admin">Panel admina</a> |
+      <% } %>
+      Zalogowano jako <%= user.username %>
+      <a href="/logout">Wyloguj</a>
+    <% } else { %>
+      <a href="/login">Zaloguj</a> |
+      <a href="/register">Rejestracja</a>
+    <% } %>
+    <form action="/theme" method="post" style="display: inline;">
+      <input type="hidden" name="theme" value="<%= theme === 'dark' ? 'light' : 'dark' %>">
+      <button type="submit"><%= theme === 'dark' ? 'Jasny motyw' : 'Ciemny motyw' %></button>
+    </form>
+  </nav>
+  <hr>
+</header>

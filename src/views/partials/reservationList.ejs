@@ -1,0 +1,10 @@
+<ul>
+  <% if(reservations.length === 0) { %>
+    <li>Brak rezerwacji, chomik jest wolny.</li>
+  <% } %>
+  <% reservations.forEach((reservation, i) => { %>
+    <li>
+      Rezerwacja <%= i + 1 %>: <%= formatDate(reservation.start) %> do <%= formatDate(reservation.end) %>
+    </li>
+  <% }); %>
+</ul>

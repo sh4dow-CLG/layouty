@@ -1,0 +1,30 @@
+<h2>Moje rezerwacje</h2>
+
+<table>
+  <tr>
+    <th>Chomik</th>
+    <th>Od</th>
+    <th>Do</th>
+    <th>Notatka</th>
+    <th></th>
+  </tr>
+  <% reservations.forEach(reservation => {
+    const hamster = hamsters.find(h => h._id.equals(reservation.hamsterId));
+  %>
+    <tr>
+      <td><%= hamster ? hamster.name : '-' %></td>
+      <td><%= formatDate(reservation.start) %></td>
+      <td><%= formatDate(reservation.end) %></td>
+      <td><%= reservation.note %></td>
+      <td>
+        <form action="/reservations/<%= reservation._id %>/cancel" method="post" style="display: inline;">
+          <button type="submit">Anuluj</button>
+        </form>
+      </td>
+    </tr>
+  <% }); %>
+</table>
+
+<% if(reservations.length === 0) { %>
+  <p>Nie masz rezerwacji.</p>
+<% } %>

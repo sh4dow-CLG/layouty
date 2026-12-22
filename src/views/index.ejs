@@ -1,0 +1,21 @@
+<h2>Chomiki</h2>
+<p>Wynajmij chomika, który kręcąc kołem wyprodukuje prąd dla Twojego domu.</p>
+
+<table>
+  <tr>
+    <th>Imię</th>
+    <th>Rasa</th>
+    <th>Moc</th>
+    <th>Opis</th>
+    <th></th>
+  </tr>
+  <% hamsters.forEach(hamster => { %>
+    <tr>
+      <td><%= hamster.name %></td>
+      <td><%= hamster.breed %></td>
+      <td><%= hamster.powerW %> W</td>
+      <td><%= hamster.description %></td>
+      <td><a href="/hamsters/<%= hamster._id %>">Rezerwuj</a></td>
+    </tr>
+  <% }); %>
+</table>
